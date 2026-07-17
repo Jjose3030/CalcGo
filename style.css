@@ -1,0 +1,714 @@
+:root {
+    --trans : .4s linear
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    background-color: #4a8db7;
+    color: #306485;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 15px;
+    position: sticky;
+    top: 0;
+    background-color: white;
+    z-index: 400;
+    border-bottom: 1px solid #346b8d;
+}
+
+.logo-name {
+    font-size: 1.7rem;
+    color: #346b8d;
+}
+.logo-col {
+    font-size: 1.5rem;
+}
+.bar {
+    font-size: 25px;
+    cursor: pointer;
+    display: none;
+}
+
+main {
+    display: grid;
+    grid-template-columns: auto 1fr;
+}
+
+nav {
+    background-color: #346b8d;
+    width: 220px;
+    height: calc(100vh - 47.5px);
+    align-self: flex-start;
+    position: sticky;
+    top: 47.5px;
+    padding: 8px;
+}
+nav ul {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    list-style: none;
+}
+
+nav ul li {
+    display: inline-block;    
+}
+
+.nav-link {
+     background-color: #4a8db7;
+    color: white;
+    text-decoration: none;
+    display: block;
+    padding: 12px 8px;
+    border-radius: 8px;
+    font-size: .95rem;
+}
+
+.nav-link:visited {
+    color: white;
+}
+
+.nav-link.active {
+   background-color: white;
+   color: #4a8db7;
+   box-shadow:  0 0 1px white;
+}
+.nav-link:hover:not(.nav-link.active) {
+    background-color: rgb(206, 204, 204);
+    color: #2d5c7a;
+}
+.display-cont {
+    padding: 10px;
+}
+
+.page {
+    min-height: calc(100vh - 69px);
+    display: none;
+    width: 100%;
+}
+.page.active {
+    display: block;
+}
+
+
+/* sci-calulator styles */
+#sci-page.active {
+   display: flex;
+   justify-content: center;
+   align-items: center;
+}
+
+.sci-cont {
+    width: 600px;
+    height: 426px;
+    background-color: white;
+    padding: 10px 0 10px 10px;
+    display: grid;
+    grid-template-columns: 1fr 0.9fr;
+    gap: 5px;
+    border-radius: 15px;
+}
+.sci-display {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#sci-input {
+    width: 100%;
+    padding: 0 8px;
+    height: 50px;
+    font-size: 25px;
+    color: white;
+    text-align: right;
+    font-weight: 600;
+    border: none;
+    outline: none;
+    border-radius: 5px;
+    background-color: #306585c4;
+}
+#sci-input::placeholder {
+    color: white;
+}
+
+.sci-body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.func-cont, .num-cont {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-auto-rows: 40px;
+    gap: 10px;
+}
+.sci-body button {
+    cursor: pointer;
+    outline: none;
+    border: none;
+    color: white;
+    border-radius: 6px;
+    background-color: #2d5c7a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: .4s ease-in;
+}
+
+.sci-body button:hover {
+   background-color: #264f68;
+}
+.sci-body button:active {
+   scale: 0.95;
+}
+.equal-btn {
+    grid-column: span 3;
+    background-color: #0f3247 !important;
+    font-size: 19px
+}
+.equal-btn:hover, .op-btn:hover {
+   background-color: #103a54 !important;
+}
+.op-btn {
+    background-color: #0f3247 !important;
+    font-size: 19px;
+}
+.delete-btn {
+    background-color: orange !important;
+}
+.delete-btn:hover {
+   background-color: rgb(241, 165, 22) !important;
+}
+.clear-btn {
+    background-color: red !important;
+}
+.clear-btn:hover {
+   background-color: rgb(236, 18, 18) !important;
+}
+
+.sci-history {
+   overflow: auto;
+}
+.sci-history::-webkit-scrollbar {
+   width: 15px;
+   background-color:#0e344b92;
+   margin-left: 10px;
+   border-radius: 30px;
+}
+.sci-history::-webkit-scrollbar-thumb {
+   background-color: #103a54;
+   border-radius: 30px;
+}
+.sci-history p {
+   text-align: center;
+   font-size: 18px;
+   font-weight: 600;
+}
+.hist {
+   display: flex;
+   flex-direction:column;
+   gap: 4px;
+   margin-right: 3px;
+}
+
+.hist-item {
+   background-color: #306485;
+   padding: 5px;
+   border-radius: 3px;
+   display: flex;
+   flex-direction: column;
+   justify-content: space-between;
+   gap: 4px;
+   color: white;
+}
+.hist-btn {
+   align-self: end;
+   border: none;
+   cursor: pointer;
+   transition: .4s linear;
+   outline: none;
+   padding: 5px;
+   border-radius: 5px;
+   background-color: white;
+   color: #264f68;
+}
+.hist-btn:hover {
+   background-color: rgb(240, 238, 238);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* bmi calculator styles */
+
+#bmi-page.active {
+    display: grid;
+    grid-template-columns: 0.6fr 1fr;
+    gap: 10px;
+    
+}
+
+.cont {
+    background-color: white;
+    width: 100%;
+    height: max-content;
+    border-radius: 10px;
+    box-shadow: 0 0 2px #306485;
+}
+
+ .bmi-cont {
+    width: 100%;
+    padding: 15px;
+ }
+
+ .bmi-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+    align-items: start;
+ }
+ .bmi-form legend {
+    text-align: center;
+    width: 100%;
+ }
+ .bmi-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+ }
+ .weight-cont, .height-cont {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+ }
+ input[type=radio] {
+    display: none;
+ }
+ .wei-meas, .hei-meas {
+    border: 1px solid #346b8d;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    justify-content: center;
+    align-items: center;
+    border-radius: 6px;
+    overflow: hidden;
+ }
+
+ label {
+    padding: 4px;
+    text-align: center;
+    width: 100%;
+    font-size: 12px;
+    cursor: pointer;
+}
+ input[id=bmi-kg]:checked ~ label[for=bmi-kg],  input[id=bmi-lb]:checked ~ label[for=bmi-lb],  input[id=bmi-cm]:checked ~ label[for=bmi-cm],  input[id=bmi-in]:checked ~ label[for=bmi-in], input[id=m]:checked ~ label[for=m], input[id=cm]:checked ~ label[for=cm], input[id=mm]:checked ~ label[for=mm], input[id=con-m]:checked ~ label[for=con-m], input[id=con-cm]:checked ~ label[for=con-cm], input[id=con-mm]:checked ~ label[for=con-mm], input[id=kg]:checked ~ label[for=kg], input[id=g]:checked ~ label[for=g], input[id=lb]:checked ~ label[for=lb], input[id=con-kg]:checked ~ label[for=con-kg], input[id=con-g]:checked ~ label[for=con-g], input[id=con-lb]:checked ~ label[for=con-lb], input[id=c]:checked ~ label[for=c], input[id=f]:checked ~ label[for=f], input[id=k]:checked ~ label[for=k], input[id=con-c]:checked ~ label[for=con-c], input[id=con-f]:checked ~ label[for=con-f], input[id=con-k]:checked ~ label[for=con-k], input[id=l]:checked ~ label[for=l], input[id=ml]:checked ~ label[for=ml], input[id=m3]:checked ~ label[for=m3], input[id=con-l]:checked ~ label[for=con-l], input[id=con-ml]:checked ~ label[for=con-ml], input[id=con-m3]:checked ~ label[for=con-m3] {
+    background-color: #346b8d;
+    color: white;
+ }
+
+ input[type=text] {
+    padding:  10px;
+    outline: none;
+    border: 1px solid #306485;
+    border-radius: 4px;
+    color: #346b8d;
+    font-size: 18px;
+
+ }
+  input[type=text]::placeholder {
+    color: #346b8d;
+   
+  }
+
+ .error {
+    color: red;
+    font-size: 13px;
+    margin-top: -4px;
+    display: none;
+ }
+ .error.active {
+    display: block;
+ }
+ .bmi-btn, .length-calc-btn, .weight-calc-btn, .temp-calc-btn, .vol-calc-btn {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    background-color: #346b8d;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: var(--trans);
+    margin-top: 25px;
+ }
+
+ .bmi-btn:hover, .length-calc-btn:hover, .weight-calc-btn:hover, .temp-calc-btn:hover, .vol-calc-btn:hover {
+    background-color: #306485;
+ }
+
+ .result-cont {
+    background-color: white;
+    padding: 10px;
+    border-radius: 10px;
+    height: max-content;
+    width: 100%;
+ }
+ 
+
+ .res-item  p {
+    font-size: 18px;
+    font-weight: 600
+ }
+ .res-cir {
+    width: 120px;
+    height: 120px;
+    background-color: #306485;
+    color: white;
+    margin: 15px auto;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+ }
+ .res-cir .result {
+    font-size: 2rem;
+ }
+ .remark-cont {
+    width: 286px;
+    margin: 10px auto;
+ }
+ .rem-item {
+    border-radius: 10px;
+     background-color: #346b8d;
+     min-height: 81px;
+     padding: 10px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    color: white;
+    text-align: center;
+   
+ }
+ .rem-text {
+     text-transform: capitalize;
+     font-weight: 600;
+ }
+
+ .bmi-cat {
+
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+ }
+ .bmi-cat p {
+    font-weight: 600;
+ }
+ .cat-cont {
+
+    display: flex;
+    flex-direction: column;
+    gap: 4.5px;
+ }
+ .cat-item {
+    display: flex;
+    padding: 8px 10px;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 5px;
+    font-size: 13.5px;
+    font-weight: 600;
+ }
+ .cat-text {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+ }
+ span.cat-col {
+    display: block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+ }
+
+ .col1 {
+    background-color: #2563EB;
+ }
+ .col2 {
+    background-color: #16A34A;
+ }
+ .col3 {
+    background-color: #D97706;
+ }
+ .col4 {
+    background-color: #EA580C;
+ }
+ .col5 {
+    background-color: #DC2626;
+ }
+ .col6 {
+    background-color: #991B1B;
+ }
+.modal {
+    width: 100%;
+    height: 100%;
+    position: fixed;
+    background-color: #346b8d70;
+    top: 0;
+    left: 0;
+    z-index: 300;
+    display: none;
+}
+.modal.active {
+    display: block;
+}
+
+
+
+
+/* unit conversion styling */
+#unit-page.active {
+   display: flex;
+   justify-content: center;
+   align-items: center;
+}
+
+.container {
+   background-color: white;
+   width: 400px;
+   max-width: 95%;
+   padding: 20px;
+   border-radius: 20px;
+   display: flex;
+   flex-direction: column;
+   gap: 30px;
+}
+.unit-nav-cont {
+   width: 100%;
+   display: grid;
+   grid-template-columns: repeat(4, 1fr);
+   gap: 15px;
+}
+
+.unit-nav {
+   background-color: rgb(232, 229, 229);
+   color: #346b8d;
+   display: block;
+   text-decoration: none;
+   text-align: center;
+   padding: 9px 5px;
+   border-radius: 6.5px;
+   font-size: 14.5px;
+}
+
+.unit-nav:visited {
+   color: #346b8d;
+}
+
+.unit-nav.active {
+   background-color: #346b8d;
+   color: white;
+}
+
+.unit-page {
+   display: none;
+}
+.unit-page.active {
+   display: block;
+}
+
+.calc-cont {
+   display: flex;
+   flex-direction: column;
+   gap: 15px;
+}
+.inp-cont, .out-cont {
+   display: flex;
+   flex-direction: column;
+   gap: 7px;
+}
+.inp-header, .out-header {
+   display: flex;
+   justify-content: space-between;
+}
+.calc-cont label {
+   font-size: 14px;
+}
+.calc-cont input[type=text]{
+   width: 100%;
+   padding: 9.5px;
+}
+.opt-cont {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    justify-content: center;
+    align-items: center;
+    border: 1px solid #346b8d;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+
+label[for=con-cm], label[for=con-mm], label[for=cm], label[for=mm], label[for=con-g], label[for=con-lb], label[for=g], label[for=lb], label[for=con-f], label[for=con-k], label[for=f], label[for=k], label[for=con-ml], label[for=con-m3], label[for=ml], label[for=m3]  {
+    border-left: 1px solid #346b8d;
+}
+
+.length-calc-btn, .weight-calc-btn, .temp-calc-btn, .vol-calc-btn {
+   margin-top: 20px;
+}
+
+#temprature-page label {
+   padding-inline: 10px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ @media(max-width: 930px) {
+    nav {
+        position: fixed;
+        left: -250px;
+        z-index: 333;
+        transition: var(--trans);
+        border-right: 1px solid white;
+    }
+    nav.active {
+        left: 0;
+    }
+    .bar {
+        display: block;
+    }
+    main {
+        grid-template-columns: 1fr;
+    }
+    #bmi-page.active {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    
+}
+.cont {
+
+    width: 60%;
+    margin-inline: auto;
+}
+ }
+
+
+ @media(max-width: 650px) {
+    .cont {
+    width: 100%;
+    margin-inline: unset;
+}
+
+ }
+
+
+ @media(max-width: 580px) {
+   .sci-cont {
+      width: 100%;
+      max-width: 95%;
+      grid-template-columns: 1fr;
+      padding: 10px;
+      height: auto;
+      gap: 20px;
+
+   }
+ }
+
+ @media(max-width: 380px) {
+   .container {
+      width: 100%;
+      padding: 15px;
+      max-width: 100%;
+   }
+   .unit-nav-cont {
+      gap: 10px;
+   }
+   .unit-nav {
+   font-size: 13px;
+}
+ }
+
+ @media(max-width: 325px) {
+    .remark-cont {
+        width: 95%;
+    }
+ }

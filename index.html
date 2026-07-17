@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CalcGo</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="shortcut icon" href="calcGO logo.png" type="image/x-icon">
+</head>
+<body>
+    
+    <header>
+        <h2 class="logo-name">
+            Calc<span class="logo-col">Go</span>
+        </h2>
+        <div class="bar">
+                <p><i class="fa-solid fa-bars" id="menu-icon"></i></p>
+        </div>
+    </header>
+
+    <main>
+        <nav>
+            <ul>
+                <li><a href="#" class="nav-link active" data-page="sci-page">Scientific Calculator</a></li>
+                <li><a href="#" class="nav-link" data-page="bmi-page">BMI Calculator</a></li>
+                <li><a href="#" class="nav-link" data-page="unit-page">Unit Converter</a></li>
+            </ul>
+        </nav>
+
+        <div class="display-cont">
+            <section class="page active" id="sci-page">
+                <div class="sci-cont">
+                    <div class="sci-display">
+                        <div class="sci-header">
+                            <input type="text" placeholder="0" disabled id="sci-input">
+                        </div>
+                        <div class="sci-body">
+                            <div class="func-cont">
+                                <button class="func-btn btn" data-number="sin(">Sin</button>
+                                <button class="func-btn btn" data-number="cos(">Cos</button>
+                                <button class="func-btn btn" data-number="tan(">Tan</button>
+                                <button class="func-btn btn" data-number="log(">log</button>
+                                <button class="func-btn btn" data-number="x²">x²</button>
+                                <button class="func-btn btn" data-number="x³">x³</button>
+                                <button class="func-btn btn" data-number="√(">√</button>
+                                <button class="func-btn btn" data-number="∛(">∛</button>
+                                <button class="func-btn btn" data-number="(">(</button>
+                                <button class="func-btn btn" data-number=")">)</button>
+                                <button class="func-btn btn" data-number="x!">x!</button>
+                            </div>
+                            <div class="num-cont">
+                                <button class="num-btn" data-number="7">7</button>
+                                <button class="num-btn" data-number="8">8</button>
+                                <button class="num-btn" data-number="9">9</button>
+                                <button class="num-btn delete-btn" data-number="DEL">DEL</button>
+                                <button class="num-btn clear-btn" data-number="AC">AC</button>
+                                <button class="num-btn" data-number="4">4</button>
+                                <button class="num-btn" data-number="5">5</button>
+                                <button class="num-btn" data-number="6">6</button>
+                                <button class="num-btn op-btn" data-number="*">×</button>
+                                <button class="num-btn op-btn" data-number="/">÷</button>
+                                <button class="num-btn" data-number="1">1</button>
+                                <button class="num-btn" data-number="2">2</button>
+                                <button class="num-btn" data-number="3">3</button>
+                                <button class="num-btn op-btn" data-number="+">+</button>
+                                <button class="num-btn op-btn" data-number="-">-</button>
+                                <button class="num-btn" data-number="0">0</button>
+                                <button class="num-btn" data-number=".">.</button>
+                                <button class="num-btn equal-btn" data-number="=">=</button>
+                            </div>
+                         </div>
+                    </div>
+                    <div class="sci-history">
+                        <p>History</p>
+                        <div class="hist"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- bmi calculator section -->
+            <section class="page" id="bmi-page">
+              
+                <div class="cont">
+                    <div class="bmi-cont">
+                        <form action="" class="bmi-form" id="bmi-form">
+                            <legend>Calculate your BMI (Body Mass Index)</legend>
+                            <div class="bmi-group">
+                                <div class="weight-cont">
+                                    <p>Weight</p>
+                                    <div class="wei-meas">
+                                        <input type="radio" name="bmi-weight" id="bmi-kg" checked class="kg-check">
+                                        <input type="radio" name="bmi-weight" id="bmi-lb" class="lb-check">
+                                        <label for="bmi-kg">Kg</label>
+                                        <label for="bmi-lb">lb</label>
+                                    </div>
+                                </div>
+                                <input type="text" id="bmi-weight" placeholder="0">
+                                <span class="error" id="bmi-weight-error"></span>
+                            </div>
+                            <div class="bmi-group">
+                                <div class="height-cont">
+                                    <p>Height</p>
+                                    <div class="hei-meas">
+                                        <input type="radio" name="bmi-height" id="bmi-cm" checked class="cm-check">
+                                        <input type="radio" name="bmi-height" id="bmi-in" class="in-check">
+                                        <label for="bmi-cm">Cm</label>
+                                        <label for="bmi-in">In</label>
+                                    </div>
+                                </div>
+                                <input type="text" id="bmi-height" placeholder="0">
+                                <span class="error" id="bmi-height-error"></span>
+                            </div>
+                            <button class="bmi-btn">Calculate BMI</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="result-cont">
+                    <div class="res-item">
+                        <p>Your BMI Result </p>
+                        <div class="res-cir">
+                            <p class="result">0</p>
+                        </div>
+                    </div>
+                    <div class="remark-cont">
+                        <div class="rem-item">
+                            <p class="rem-text">no remark yet</p>
+                            <p class="rem-rem">calculate BMI to check your category</p>
+                        </div>
+                    </div>
+                    <div class="bmi-cat">
+                        <p>BMI Categories</p>
+
+                        <div class="cat-cont">
+                            <div class="cat-item">
+                                <div class="cat-text">
+                                    <span class="cat-col col1"></span>
+                                    Underweight
+                                </div>
+                                <div class="cat-number"> <18.5 </div>
+                            </div>
+                            <div class="cat-item">
+                                <div class="cat-text">
+                                    <span class="cat-col col2"></span>
+                                    Normal weight
+                                </div>
+                                <div class="cat-number"> 18.5 - 24.9 </div>
+                            </div>
+                            <div class="cat-item">
+                                <div class="cat-text">
+                                    <span class="cat-col col3"></span>
+                                    Overweight
+                                </div>
+                                <div class="cat-number">25 - 29.9</div>
+                            </div>
+                            <div class="cat-item">
+                                <div class="cat-text">
+                                    <span class="cat-col col4"></span>
+                                    Obesity (Class 1)
+                                </div>
+                                <div class="cat-number">30 - 34.9</div>
+                            </div>
+                            <div class="cat-item">
+                                <div class="cat-text">
+                                    <span class="cat-col col5"></span>
+                                    Obesity (Class 2)
+                                </div>
+                                <div class="cat-number">35 - 39.9</div>
+                            </div>
+                            <div class="cat-item">
+                                <div class="cat-text">
+                                    <span class="cat-col col6"></span>
+                                    Obesity (Class 3)
+                                </div>
+                                <div class="cat-number"> >40 </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- unit converter section -->
+            <section class="page" id="unit-page">
+                <div class="container">
+                    <div class="unit-nav-cont">
+                        <a href="#" class="unit-nav active" data-unit="length-page">Length</a>
+                        <a href="#" class="unit-nav" data-unit="weight-page">Weight</a>
+                        <a href="#" class="unit-nav" data-unit="temprature-page">Temprature</a>
+                        <a href="#" class="unit-nav" data-unit="volume-page">Volume</a>
+                    </div>
+                    <div class="cont-page">
+                        <div class="unit-page active" id="length-page">
+                           <div class="calc-cont">
+                                <div class="inp-cont">
+                                    <div class="inp-header">
+                                        <p>Units</p>
+                                        <div class="opt-cont">
+                                            <input type="radio" name="length" id="m" checked>
+                                            <input type="radio" name="length" id="cm">
+                                            <input type="radio" name="length" id="mm">
+                                            <label for="m">m</label>
+                                            <label for="cm">cm</label>
+                                            <label for="mm">mm</label>
+                                        </div>
+                                    </div>
+                                    <input type="text" id="length-input" placeholder="0">
+                                    <span class="error" id="length-input-error"></span>
+                                </div>
+                                <div class="out-cont">
+                                    <div class="out-header">
+                                        <p>Units</p>
+                                        <div class="opt-cont">
+                                            <input type="radio" name="con-length" id="con-m">
+                                            <input type="radio" name="con-length" id="con-cm" checked>
+                                            <input type="radio" name="con-length" id="con-mm">
+                                            <label for="con-m">m</label>
+                                            <label for="con-cm">cm</label>
+                                            <label for="con-mm">mm</label>
+                                        </div>
+                                    </div>
+                                    <input type="text" id="length-output" placeholder="0" disabled>
+                                </div>
+                                <button class="length-calc-btn">Convert</button>
+                           </div>
+                        </div>
+                        <div class="unit-page" id="weight-page">
+                            <div class="calc-cont">
+                                <div class="inp-cont">
+                                    <div class="inp-header">
+                                        <p>Units</p>
+                                        <div class="opt-cont">
+                                            <input type="radio" name="weight" id="kg" checked>
+                                            <input type="radio" name="weight" id="g">
+                                            <input type="radio" name="weight" id="lb">
+                                            <label for="kg">Kg</label>
+                                            <label for="g">g</label>
+                                            <label for="lb">lb</label>
+                                        </div>
+                                    </div>
+                                    <input type="text" id="weight-input" placeholder="0">
+                                    <span class="error" id="weight-input-error"></span>
+                                </div>
+                                <div class="out-cont">
+                                    <div class="out-header">
+                                        <p>Units</p>
+                                        <div class="opt-cont">
+                                            <input type="radio" name="con-weight" id="con-kg">
+                                            <input type="radio" name="con-weight" id="con-g" checked>
+                                            <input type="radio" name="con-weight" id="con-lb">
+                                            <label for="con-kg">Kg</label>
+                                            <label for="con-g">g</label>
+                                            <label for="con-lb">lb</label>
+                                        </div>
+                                    </div>
+                                    <input type="text" id="weight-output" placeholder="0" disabled>
+                                </div>
+                                <button class="weight-calc-btn">Convert</button>
+                           </div>
+                        </div>
+                        <div class="unit-page" id="temprature-page">
+                            <div class="calc-cont">
+                                <div class="inp-cont">
+                                    <div class="inp-header">
+                                        <p>Units</p>
+                                        <div class="opt-cont">
+                                            <input type="radio" name="temprature" id="c" checked>
+                                            <input type="radio" name="temprature" id="f">
+                                            <input type="radio" name="temprature" id="k">
+                                            <label for="c">C</label>
+                                            <label for="f">F</label>
+                                            <label for="k">K</label>
+                                        </div>
+                                    </div>
+                                    <input type="text" id="temp-input" placeholder="0">
+                                    <span class="error" id="temp-input-error"></span>
+                                </div>
+                                <div class="out-cont">
+                                    <div class="out-header">
+                                        <p>Units</p>
+                                        <div class="opt-cont">
+                                            <input type="radio" name="con-temprature" id="con-c">
+                                            <input type="radio" name="con-temprature" id="con-f" checked>
+                                            <input type="radio" name="con-temprature" id="con-k">
+                                            <label for="con-c">C</label>
+                                            <label for="con-f">F</label>
+                                            <label for="con-k">K</label>
+                                        </div>
+                                    </div>
+                                    <input type="text" id="temp-output" placeholder="0" disabled>
+                                </div>
+                                <button class="temp-calc-btn">Convert</button>
+                           </div>
+                        </div>
+                        <div class="unit-page" id="volume-page">
+                            <div class="calc-cont">
+                                <div class="inp-cont">
+                                    <div class="inp-header">
+                                        <p>Units</p>
+                                        <div class="opt-cont">
+                                            <input type="radio" name="volume" id="l" checked>
+                                            <input type="radio" name="volume" id="ml">
+                                            <input type="radio" name="volume" id="m3">
+                                            <label for="l">l</label>
+                                            <label for="ml">ml</label>
+                                            <label for="m3">m3</label>
+                                        </div>
+                                    </div>
+                                    <input type="text" id="vol-input" placeholder="0">
+                                    <span class="error" id="vol-input-error"></span>
+                                </div>
+                                <div class="out-cont">
+                                    <div class="out-header">
+                                        <p>Units</p>
+                                        <div class="opt-cont">
+                                            <input type="radio" name="con-volume" id="con-l">
+                                            <input type="radio" name="con-volume" id="con-ml" checked>
+                                            <input type="radio" name="con-volume" id="con-m3">
+                                            <label for="con-l">l</label>
+                                            <label for="con-ml">ml</label>
+                                            <label for="con-m3">m3</label>
+                                        </div>
+                                    </div>
+                                    <input type="text" id="vol-output" placeholder="0" disabled>
+                                </div>
+                                <button class="vol-calc-btn">Convert</button>
+                           </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <div class="modal"></div>
+
+    <script src="main.js"></script>
+</body>
+</html>
